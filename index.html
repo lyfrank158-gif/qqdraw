@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>在线QQ抽签小程序</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 5px 10px; margin: 5px; font-size: 16px; }
+        #result { font-size: 32px; color: green; margin-top: 30px; height: 50px; }
+    </style>
+</head>
+<body>
+    <h2>在线QQ抽签小程序</h2>
+    <input type="text" id="names" placeholder="输入名字，用逗号隔开">
+    <input type="text" id="winner" placeholder="可指定中奖人（可不填）">
+    <button onclick="startDraw()">抽签</button>
+    <p id="result"></p>
+
+    <script>
+        let intervalId;
+
+        function startDraw() {
+            let names = document.getElementById('names').value.split(',').map(n => n.trim()).filter(n => n);
+            if(names.length === 0){
+                alert("请先输入名字！");
+                return;
+            }
+
+            let winner = document.getElementById('winner').value.trim();
+            let finalWinner;
+
+            if(winner && names.includes(winner)){
+                finalWinner = winner;
+            } else {
+                finalWinner = names[Math.floor(Math.random() * names.length)];
+            }
+
+            let resultEl = document.getElementById('result');
+            let time = 0;
+            let duration = 3000; // 动画持续时间 3 秒
+            let interval = 100;  // 每 100ms 切换一次名字
+
+            clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                let randomName = names[Math.floor(Math.random() * names.length)];
+                resultEl.innerText = randomName;
+                time += interval;
+                if(time >= duration){
+                    clearInterval(intervalId);
+                    resultEl.innerText = finalWinner;
+                }
+            }, interval);
+        }
+    </script>
+</body>
+</html>
